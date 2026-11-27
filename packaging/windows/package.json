@@ -1,0 +1,10 @@
+{
+  "name": "noir8-desktop",
+  "version": "1.2.2",
+  "private": true,
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "^45.1.0",
+    "rcedit": "^4.0.1"
+  }
+}

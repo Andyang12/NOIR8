@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.npm-cache/
+
+# Build output that is generated locally by the Windows packager
+packaging/windows/node_modules/
+packaging/windows/runtime/
+packaging/windows/out/
+packaging/windows/dist/
+
+# Android SDK and intermediate build files
+packaging/android/sdk/
+packaging/android/gen/
+packaging/android/classes/
+packaging/android/dex/
+packaging/android/*.zip
+packaging/android/*.apk
+packaging/android/*.keystore
+packaging/android/*.jks
+packaging/android/compiled.zip
+packaging/android/base-unsigned.apk
+packaging/android/aligned.apk
+packaging/android/unsigned.apk
+packaging/android/classes.jar
+
+# Large release binaries: upload these to GitHub Releases, never commit them
+release-assets/
+NOIR8-Windows/
+NOIR8-Windows.zip
+NOIR8.exe
+NOIR8-portable.zip
+
+# Local tooling, tunnels and test output
+tools/
+tests/screenshots/
+tests/tmp/
+*.log
+*.tmp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

@@ -1,0 +1,8 @@
+{
+  "name": "noir8-desktop",
+  "productName": "NOIR 8",
+  "version": "1.2.2",
+  "private": true,
+  "main": "main.js",
+  "description": "NOIR 8 - cinematic 3D/2D billiards with online rooms and spectators"
+}

@@ -1,0 +1,11 @@
+﻿import { chromium } from 'playwright-core';
+const browser=await chromium.connectOverCDP('http://127.0.0.1:9283');
+const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+const page=await context.newPage(); await page.bringToFront(); await page.goto('http://127.0.0.1:8765/NOIR8.html',{waitUntil:'domcontentloaded'}); await page.waitForFunction(()=>Boolean(window.__NOIR8__?.game)); await page.waitForTimeout(500);
+await page.screenshot({path:'shots/ai-menu-mobile.png',timeout:60000});
+const menu=await page.evaluate(()=>({scroll:document.querySelector('#menu').scrollHeight,client:document.querySelector('#menu').clientHeight,ai:Boolean(document.querySelector('#startAI'))})); console.log(menu);
+await page.click('#startAI'); await page.waitForTimeout(500); await page.screenshot({path:'shots/ai-levels-mobile.png',timeout:60000});
+const modal=await page.evaluate(()=>{const m=document.querySelector('#aiModal .ai-card');return {scroll:m.scrollHeight,client:m.clientHeight,visible:!document.querySelector('#aiModal').classList.contains('is-hidden')}}); console.log(modal);
+await page.click('[data-ai-level="medium"]'); await page.waitForFunction(()=>window.__NOIR8__.game.mode==='ai'); await page.waitForTimeout(600);
+const state=await page.evaluate(()=>({mode:window.__NOIR8__.game.mode,names:window.__NOIR8__.game.players.map(p=>p.name),brand:document.querySelector('#brandMode').textContent,power:getComputedStyle(document.querySelector('#powerPanel')).pointerEvents})); console.log(state);
+await browser.close();

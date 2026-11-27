@@ -1,0 +1,25 @@
+{
+  "name": "noir-8-pool",
+  "version": "1.2.2",
+  "private": true,
+  "license": "MIT",
+  "author": "NOIR 8 contributors",
+  "type": "module",
+  "description": "NOIR 8 - a cinematic 3D/2D multiplayer 8-ball pool game with online rooms.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "postbuild": "node scripts/copy-standalone.mjs",
+    "start": "node server.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node tests/physics.test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1",
+    "vite": "^8.3.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
